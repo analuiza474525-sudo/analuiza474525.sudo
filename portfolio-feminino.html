@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana  Luisa - Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D946A6;
+            --secondary: #EC4899;
+            --accent: #F472B6;
+            --light-purple: #E9D5FF;
+            --light-pink: #FCE7F3;
+            --dark-text: #6B21A8;
+            --light-text: #F3E8FF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FDF2F8 0%, #F3E8FF 50%, #FCE7F3 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(217, 70, 166, 0.1);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(217, 70, 166, 0.08);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(217, 70, 166, 0.3);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(217, 70, 166, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(217, 70, 166, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-pink);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(217, 70, 166, 0.25);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        /* ========== DECORATIVE ELEMENTS ========== */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .decoration-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: -100px;
+        }
+
+        .decoration-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 20%;
+            right: -50px;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about {
+            padding: 6rem 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            color: var(--dark-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(217, 70, 166, 0.1));
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(217, 70, 166, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(217, 70, 166, 0.15);
+        }
+
+        .skill-item strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* ========== PROJECTS SECTION ========== */
+        .projects {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-purple) 100%);
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(217, 70, 166, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(217, 70, 166, 0.2);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .project-card p {
+            color: var(--dark-text);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* ========== CONTACT SECTION ========== */
+        .contact {
+            padding: 6rem 2rem;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(217, 70, 166, 0.2);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--dark-text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 70, 166, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error {
+            color: #DC2626;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .success {
+            background: #DCFCE7;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            border-left: 4px solid #16A34A;
+        }
+
+        .success.show {
+            display: block;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            opacity: 0.8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .image-wrapper {
+                width: 250px;
+                height: 350px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ========== DARK MODE ========== */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e8e8e8;
+        }
+
+        body.dark-mode header {
+            background: rgba(26, 26, 46, 0.95);
+            border-bottom-color: rgba(217, 70, 166, 0.2);
+        }
+
+        body.dark-mode nav a {
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .logo {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.dark-mode .hero-content h1 {
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .hero-content p {
+            color: #b8b8b8;
+        }
+
+        body.dark-mode .about,
+        body.dark-mode .contact {
+            background: rgba(26, 26, 46, 0.7);
+        }
+
+        body.dark-mode .section-title {
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .about-text p {
+            color: #b8b8b8;
+        }
+
+        body.dark-mode .skill-item {
+            background: rgba(217, 70, 166, 0.1);
+            border-color: rgba(217, 70, 166, 0.3);
+        }
+
+        body.dark-mode .projects {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .project-card {
+            background: #16213e;
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .project-card p {
+            color: #b8b8b8;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background: #16213e;
+            color: #e8e8e8;
+            border-color: rgba(217, 70, 166, 0.3);
+        }
+
+        body.dark-mode .form-group label {
+            color: #e8e8e8;
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="navbar">
+            <div class="logo">Lulu</div>
+            <nav>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Olá, eu sou <span>Ana Luisa</span></h1>
+                <p>Estudante de Tecnologia em Sistemas para Internet (EAD-UAPI) no polo Milton Brandão PI. Desenvolvendo soluções web inovadoras e criando experiências digitais incríveis.</p>
+                <div class="hero-buttons">
+                    <a href="#projetos" class="btn btn-primary">Ver Meus Projetos</a>
+                    <a href="#contato" class="btn btn-secondary">Entre em Contato</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <img src= "ana luisa.jpg" alt="Ana Luisa">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="sobre" class="about">
+        <div class="about-container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Sou <strong>Ana Luisa</strong>, estudante apaixonado por tecnologia e desenvolvimento web. Estou cursando <strong>Tecnologia em Sistemas para Internet (EAD-UAPI)</strong> no polo Pedro II.</p>
+                    <p>Este portfólio é meu <strong>Produto Mínimo Viável (MVP)</strong>, desenvolvido como entrega da disciplina <strong>PROGRAMAÇÃO WEB</strong>. Aqui você encontra meus projetos, habilidades e formas de me contatar.</p>
+                    <p>Estou em busca de oportunidades para aplicar meus conhecimentos, aprender novas tecnologias e contribuir para projetos inovadores.</p>
+                </div>
+                <div class="skills">
+                    <div class="skill-item">
+                        <strong>💻 HTML & CSS</strong>
+                        <p>Estrutura e estilização web</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>⚙️ JavaScript</strong>
+                        <p>Interatividade e lógica</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>⚛️ React</strong>
+                        <p>Componentes e renderização</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>🎨 Design</strong>
+                        <p>UI/UX e responsividade</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projetos" class="projects">
+        <div class="projects-container">
+            <h2 class="section-title">Meus Projetos</h2>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projetos serão renderizados aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contato" class="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="success" id="successMessage">✓ Mensagem enviada com sucesso!</div>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+                    <div class="error" id="erroNome"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error" id="erroEmail"></div>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+                    <div class="error" id="erroMensagem"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>Ana Luisa</h3>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="mailto:jesualdocruz@aluno.uespi.br">Email</a>
+            </div>
+            <p>&copy; 2026 Ana Luisa. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== DADOS DOS PROJETOS ==========
+        const projetos = [
+            {
+                id: 1,
+                titulo: "Lista de Tarefas (To-Do)",
+                descricao: "Aplicação simples de lista de tarefas desenvolvida com HTML, CSS e JavaScript. Permite adicionar, remover e marcar tarefas como concluídas.",
+                link: "https://github.com/jesualdocruz-rgb/jesualdoncruz.gtihub.io"
+            },
+            {
+                id: 2,
+                titulo: "Portfólio React",
+                descricao: "Este próprio portfólio que você está vendo agora. Projeto entregue para a disciplina de PROGRAMAÇÃO WEB com design responsivo e moderno.",
+                link: "https://github.com/jesualdocruz-rgb/jesualdoncruz.gtihub.io"
+            },
+        ];
+
+        // ========== RENDERIZAR PROJETOS ==========
+        function renderizarProjetos() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = projetos.map(projeto => `
+                <div class="project-card">
+                    <h3>${projeto.titulo}</h3>
+                    <p>${projeto.descricao}</p>
+                    <a href="${projeto.link}" target="_blank" class="project-link">
+                        Ver projeto no GitHub →
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // ========== VALIDAÇÃO DO FORMULÁRIO ==========
+        function validarFormulario() {
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const mensagem = document.getElementById('mensagem').value;
+            let valido = true;
+
+            // Limpar erros
+            document.getElementById('erroNome').classList.remove('show');
+            document.getElementById('erroEmail').classList.remove('show');
+            document.getElementById('erroMensagem').classList.remove('show');
+
+            // Validar nome
+            if (nome.length < 3) {
+                document.getElementById('erroNome').textContent = 'Nome deve ter pelo menos 3 caracteres';
+                document.getElementById('erroNome').classList.add('show');
+                valido = false;
+            }
+
+            // Validar email
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regexEmail.test(email)) {
+                document.getElementById('erroEmail').textContent = 'E-mail inválido';
+                document.getElementById('erroEmail').classList.add('show');
+                valido = false;
+            }
+
+            // Validar mensagem
+            if (mensagem.length < 10) {
+                document.getElementById('erroMensagem').textContent = 'Mensagem deve ter pelo menos 10 caracteres';
+                document.getElementById('erroMensagem').classList.add('show');
+                valido = false;
+            }
+
+            return valido;
+        }
+
+        // ========== ENVIAR FORMULÁRIO ==========
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            if (validarFormulario()) {
+                // Simular envio
+                const btn = event.target.querySelector('button');
+                btn.textContent = 'Enviando...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('show');
+                    document.getElementById('contactForm').reset();
+                    btn.textContent = 'Enviar Mensagem';
+                    btn.disabled = false;
+
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.remove('show');
+                    }, 3000);
+                }, 1500);
+            }
+        }
+
+        // ========== DARK MODE ==========
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const btn = document.querySelector('.theme-toggle');
+            const isDark = document.body.classList.contains('dark-mode');
+            btn.textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Carregar tema salvo
+        function loadTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                updateThemeButton();
+            }
+        }
+
+        // ========== INICIALIZAR ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            renderizarProjetos();
+        });
+    </script>
+</body>
+</html>
